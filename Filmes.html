@@ -27,6 +27,11 @@
         /* cor do fundo e letra se eu n me engano*/
       font-family: Arial,sans-serif;
       background: #0D0D0D;
+      background: 
+        linear-gradient(rgba(0, 0, 0, 0.797), rgba(0, 0, 0, 0.797)), 
+        url('https://s2-g1.glbimg.com/6h0gOnfzQkpf1g-iliHb8g--naM=/6000x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/q/C/ucPA6FRgyYIudLgK08Fw/2026-01-22t131750z-48792263-rc2d6ja05o5l-rtrmadp-3-awards-oscars-nominations.jpg') no-repeat center center;
+        background-size: cover;
+      
       color: #ffffff;
       
     }
@@ -100,8 +105,45 @@
     .navbar {
     z-index: 1050;
     }
+    .card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    }
+    #resultado .card {
+    background-color: #1f1f1f; 
+    border: 2px solid rgb(125, 0, 0); 
+    padding: 2px;
+    color: #fff;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    }
 
+    #resultado .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(255,255,255,0.1); /* leve brilho no hover */
+    }
 
+    #resultado .card-img-top {
+    object-fit: cover;
+    height: 350px; /* altura fixa para os posters */
+    }
+
+    .card-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    }
+
+    .card-text {
+    font-size: 0.9rem;
+    }
+
+    .btn-primary {
+    background-color: #007bff;
+    border: none;
+    }
+
+    .btn-primary:hover {
+    background-color: #0056b3;
+    }
     </style>
     
 </head>
@@ -186,61 +228,72 @@
 
 </main>
 
+  <div class="container" style="margin-top: 50px; max-width: 1000px;">
+  <div class="text-center mb-4">
+    <h1 class="fw-bold text-white">Procurar Filme</h1>
+  </div>
+
+  <div class="input-group mb-4">
+    <input id="filmeNome" type="text" class="form-control" placeholder="Digite o nome do filme">
+    <button class="btn btn-primary" onclick="buscarFilme()">Buscar</button>
+  </div>
+
+  <div id="resultado" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
     
-  <div class="container" style="margin-top: 100px;">
-    <div class="container">
-        <h1> Procurar Filme</h1>
-    </div>
-        <input id="filmeNome" type="text" placeholder="Digite o nome do filme" />
-
-        <button onclick="buscarFilme()">Buscar</button>
-
   </div>
-  <div id="resultado" class="container">
-     
-  </div>
+</div>
+
+
 
   <script>
-    //api utilizada = TMDB//
-    const CHAVE_API = "91b95d9b7bd287d9fb012c09a7a656ed";
+const CHAVE_API = "91b95d9b7bd287d9fb012c09a7a656ed";
 
-    async function buscarFilme() {
-      const nome = document.getElementById("filmeNome").value;
-      const resultado = document.getElementById("resultado");
+async function buscarFilme() {
+  const nome = document.getElementById("filmeNome").value.trim();
+  if (!nome) return alert("Digite o nome de um filme!");
 
-      if (!nome) {
-        resultado.innerHTML = "<p></p><h2>Nome inválido ou inexistente!!</h2>";
-        return;
-      }
+  const resultado = document.getElementById("resultado");
 
-      const searchResponse = await fetch(
-        `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(nome)}&language=pt-BR&api_key=${CHAVE_API}`
-      );
+  try {
+    const searchResponse = await fetch(
+      `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(nome)}&language=pt-BR&api_key=${CHAVE_API}`
+    );
+    const searchData = await searchResponse.json();
 
-      const searchData = await searchResponse.json();
-
-      if (searchData.results.length === 0) {
-        resultado.innerHTML = "<p></p><h2> Não conseguimos encontar nenhum filme</h2> <p> <h3>Caso exista o filme por favor nos contacte:emailbomba@gmail.com.br</h3> </p>";
-        return;
-      }
-
-      const filme = searchData.results[0];
-
-      resultado.innerHTML = `
-        <div class="movie">
-          <h1>${filme.title} (${filme.release_date?.slice(0,4) || "N/A"})</h1>
-          <h3><p><strong>IMDB:</strong> ${filme.vote_average.toFixed(1)}</p></h3>
-          
-          <h5><p>${filme.overview || "Não achamos uma sinopse."}</p><h5>
-          ${
-            filme.poster_path
-              ? `<img src="https://image.tmdb.org/t/p/w300${filme.poster_path}" />`
-              : ""
-          }
-        </div>
-      `;
+    if (!searchData.results || searchData.results.length === 0) {
+      alert("Não conseguimos encontrar nenhum filme!");
+      return;
     }
-  </script>
+
+    const filme = searchData.results[0];
+
+    
+    const card = document.createElement("div");
+    card.className = "col";
+    card.innerHTML = `
+      <div class="card h-100">
+        ${filme.poster_path ? `<img src="https://image.tmdb.org/t/p/w300${filme.poster_path}" class="card-img-top" alt="${filme.title}">` : ""}
+        <div class="card-body">
+          <h5 class="card-title">${filme.title} (${filme.release_date?.slice(0,4) || "N/A"})</h5>
+          <p class="card-text"><strong>IMDB:</strong> ${filme.vote_average.toFixed(1)}</p>
+          <p class="card-text">${filme.overview || "Não achamos uma sinopse."}</p>
+        </div>
+      </div>
+    `;
+
+  
+    resultado.appendChild(card);
+
+    
+    document.getElementById("filmeNome").value = "";
+
+  } catch (error) {
+    console.error(error);
+    alert("Ocorreu um erro ao buscar o filme.");
+  }
+}
+</script>
+
 
 </body>
 </html>
