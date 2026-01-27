@@ -80,7 +80,7 @@
         border: 3px solid red;
         
     }
-        body {
+    .body {
     padding-top: 56px;
     }
 
@@ -91,12 +91,22 @@
     .card {
     border-radius: 12px;
     }
+    .card-body{
+        background-color: #690508;
+        padding: 1rem;
+        border-radius: 10px;
+        border: 2px solid red;
+    }
+    .navbar {
+    z-index: 1050;
+    }
+
 
     </style>
     
 </head>
 <body>
-<nav class="navbar  fixed-top">
+<nav class="navbar fixed-top">
   <div class="container-fluid">
     <h1 ><a class="navbar-brand" href="#"style="margin-left:100px;">Info Movie</a></h1>
     <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
@@ -132,50 +142,53 @@
 </nav>
 
 
-<main class="container-fluid content">
-    <h1 class="mb-4">Visão Geral</h1>
+<main class="container-fluid content px-4">
 
-    <div class="row g-4">
-      <div class="col-md-3">
-        <div class="card bg-secondary text-white">
-          <div class="card-body">
-            <h5>Filmes</h5>
-            <p class="fs-3">~728.000</p>
-          </div>
-        </div>
-      </div>
+  <h1 class="mb-4">Status</h1>
 
-      <div class="col-md-3">
-        <div class="card bg-secondary text-white">
-          <div class="card-body">
-            <h5>Média de Notas</h5>
-            <p class="fs-3">6,4</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-3">
-        <div class="card bg-secondary text-white">
-          <div class="card-body">
-            <h5>Avaliações</h5>
-            <p class="fs-3">~800M</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-3">
-        <div class="card bg-secondary text-white">
-          <div class="card-body">
-            <h5>Usuários Globais</h5>
-            <p class="fs-3">83M</p>
-          </div>
+  <div class="row g-4">
+    <div class="col-md-6 col-sm-6">
+      <div class="card bg-secondary text-white h-10">
+        <div class="card-body">
+          <h5>Filmes</h5>
+          <p class="fs-3">~728.000</p>
         </div>
       </div>
     </div>
-  </main>
+
+    <div class="col-md-6 col-sm-6">
+      <div class="card bg-secondary text-white h-100">
+        <div class="card-body">
+          <h5>Média de Notas</h5>
+          <p class="fs-3">6,4</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-sm-6">
+      <div class="card bg-secondary text-white h-100">
+        <div class="card-body">
+          <h5>Avaliações</h5>
+          <p class="fs-3">~800M</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-sm-6">
+      <div class="card bg-secondary text-white h-100">
+        <div class="card-body">
+          <h5>Usuários Globais</h5>
+          <p class="fs-3">83M</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
     
   <div class="container" style="margin-top: 100px;">
-    <div class="">
+    <div class="container">
         <h1> Procurar Filme</h1>
     </div>
         <input id="filmeNome" type="text" placeholder="Digite o nome do filme" />
